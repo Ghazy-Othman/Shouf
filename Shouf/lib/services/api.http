@@ -1,0 +1,149 @@
+ @base_url = https://lightyellow-salamander-713468.hostingersite.com/api/v1
+
+#@base_url = http://127.0.0.1:8000/api/v1
+@auth_token = eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJzaG91ZiIsImlhdCI6MTc1NDMzNTEyNSwiZXhwIjoxNzU0MzM4NzI1LCJuYmYiOjE3NTQzMzUxMjUsImp0aSI6IkR1bWxsSU93dEt0dkVIUVkiLCJzdWIiOiIxIiwicHJ2IjoiMjNiZDVjODk0OWY2MDBhZGIzOWU3MDFjNDAwODcyZGI3YTU5NzZmNyIsImVtYWlsIjoidXNlckBnbWFpbC5jb20iLCJyb2xlIjoidXNlciIsInBlcm1pc3Npb25zIjpbXX0.yPW0bmQKGUUpW5KvILvpMpJvNkRqdP0UfwOIwe_J9A8
+
+### Register
+POST {{base_url}}/users/auth/register
+Content-Type: application/json
+Accept : application/json
+
+{
+  "name": "user",
+  "email": "user@gmail.com",
+  "password": "password123",
+  "role": "user"
+}
+
+###
+
+### Login
+POST {{base_url}}/users/auth/login
+Content-Type: application/json
+
+{
+  "email": "user@gmail.com",
+  "password": "password123"
+}
+
+###
+
+### Forget Password
+POST {{base_url}}/users/auth/forget-password
+Content-Type: application/json
+
+{
+  "email": "user@gmail.com"
+}
+
+###
+
+### Reset Password
+POST {{base_url}}/users/auth/reset-password
+Content-Type: application/json
+
+{
+  "email": "user@gmail.com",
+  "code": "gfhlctm",  
+  "password": "newpassword123",
+}
+
+###
+
+### Logout
+POST {{base_url}}/users/auth/logout
+Content-Type: application/json
+Authorization: Bearer {{auth_token}}
+
+#===============================================
+#                 Tags
+#===============================================
+
+### Get all tags
+GET {{base_url}}/tags
+Content-Type: application/json
+
+
+### Add new tag
+POST {{base_url}}/tags
+Content-Type: application/json
+
+{
+  "name" : "new tag"
+}
+
+#===============================================
+#                 Vendor
+#===============================================
+
+### Become a Vendor ❌
+POST {{base_url}}/vendors
+Authorization: Bearer {{auth_token}}
+Content-Type: multipart/form-data
+Accept: application/json
+
+# shop_name=My shop
+# address=Homs
+# description=Mobiles and Laptops
+# phone_number=+1234567890
+# website_url=https://myshop.com
+# social_links[facebook]=https://facebook.com/myshop
+# social_links[instagram]=https://instagram.com/myshop
+# logo=@./logo_me.jpg
+
+
+### Update Vendor Profile ❌
+PUT {{base_url}}/vendors/update
+Authorization: Bearer {{auth_token}}
+Content-Type: multipart/form-data
+Accept: application/json
+
+# shop_name=Updated Shop
+# phone_number=123456789
+# description=Updated mobiles 
+# logo=@path/to/image.jpg
+
+###
+
+### Get Vendor Tags
+GET {{base_url}}/vendors/tags
+Authorization: Bearer {{auth_token}}
+Accept: application/json
+
+###
+
+### Add Tags to Vendor
+POST {{base_url}}/vendors/tags/add
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "tag_ids": [1, 2, 3]
+}
+
+###
+
+### Update Tags for Vendor
+PUT {{base_url}}/vendors/tags/update
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "tag_ids": [2, 4]
+}
+
+###
+
+### Remove Tags from Vendor
+DELETE {{base_url}}/vendors/tags/delete
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "tag_ids": [1]
+}
+
+
